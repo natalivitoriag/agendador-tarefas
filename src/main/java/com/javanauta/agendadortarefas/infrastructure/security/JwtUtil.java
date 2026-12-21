@@ -1,6 +1,8 @@
 package com.javanauta.agendadortarefas.infrastructure.security;
 
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -11,6 +13,10 @@ public class JwtUtil {
 
     // Chave secreta usada para assinar e verificar tokens JWT com HS256
     private final SecretKey secretKey;
+
+    public JwtUtil(SecretKey secretKey) {
+        this.secretKey = secretKey;
+    }
 
     // Extrai as claims (payload) do token JWT
     public Claims extractClaims(String token) {
